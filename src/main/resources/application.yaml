@@ -1,23 +1,24 @@
 server:
-  port: 8082
+  port: ${PORT:8082}
 
 spring:
   application:
     name: patient-service
   mongodb:
-    uri: mongodb+srv://hospital_admin:Gansuld%402004@hospital-cluster.548edrv.mongodb.net/
-    database: test
+    uri: ${MONGODB_URI}
+    database: ${MONGODB_DB:test}
 
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URL:http://localhost:8761}/eureka/
   instance:
-    prefer-ip-address: true
+    prefer-ip-address: false
+    hostname: ${RENDER_EXTERNAL_HOSTNAME:localhost}
 
-# Монолитын JWT_SECRET-тэй ЯГЛИЖИЛ байх ёстой
 jwt:
-  secret: afeb283fb9f820167311a295bb2820def08ef224770a67b97aba3f6994269493c897b67174e8379aa5959ce3f71b72e69101ef4d82a3fdb2354c9b9ed420eabe
+  secret: ${JWT_SECRET}
+
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
